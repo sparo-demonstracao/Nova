@@ -1,0 +1,105 @@
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.col-span-full {
+  grid-column: 1 / -1;
+}
+
+.col-span-2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+  .col-span-2 {
+    grid-column: span 1;
+  }
+}
+
+/* Stat Cards */
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: var(--spacing-sm) 0;
+  letter-spacing: -0.05em;
+  background: linear-gradient(to right, #fff, #ccc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-delta {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.stat-delta.positive {
+  color: var(--success);
+}
+
+.stat-delta.negative {
+  color: var(--error);
+}
+
+.stat-delta.neutral {
+  color: var(--text-secondary);
+}
+
+/* Activity List */
+.activity-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.activity-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.activity-list li:last-child {
+  border-bottom: none;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.dot.success {
+  background-color: var(--success);
+  color: var(--success);
+}
+
+.dot.warning {
+  background-color: var(--warning);
+  color: var(--warning);
+}
+
+.dot.primary {
+  background-color: var(--primary);
+  color: var(--primary);
+}
+
+.dot.accent {
+  background-color: var(--accent);
+  color: var(--accent);
+}
+
+.time {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
